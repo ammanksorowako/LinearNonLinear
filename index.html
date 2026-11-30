@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT Anti-Cheat — Fungsi Linear &amp; Non-Linear Kelas IX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Nonaktifkan seleksi teks saat ujian berlangsung */
+    .exam-locked {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Izinkan mengetik di input/textarea meskipun ujian terkunci */
+    .exam-locked textarea,
+    .exam-locked input {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    .math-inline {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.06em;
+    }
+
+    /* Animasi halus */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    /* Running Text (Marquee) Modern di Kaki Layar */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Animasi Melayang Halus untuk Foto Profil */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Canvas Kartesius Responsif */
+    .cartesian-canvas {
+      display: block;
+      width: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-12">
+
+  <!-- =========================================================
+       HEADER UTAMA
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0 text-lg">
+          f(x)
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">CBT Matematika Kelas IX</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">Asesmen Akhir: Fungsi Linear &amp; Non-Linear</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Indikator Status Koneksi Cloud -->
+        <div id="cloud-status" class="hidden sm:flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-slate-100 text-slate-600">
+          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="cloud-text">Menghubungkan...</span>
+        </div>
+
+        <!-- Tombol Dashboard Guru -->
+        <button id="btn-open-teacher" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white transition shadow-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Dashboard Guru</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       KONTEN UTAMA
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =======================================================
+         VIEW 1: HALAMAN LOGIN MURID
+         ======================================================= -->
+    <section id="view-login" class="max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Banner -->
+        <div class="bg-gradient-to-r from-indigo-600 via-blue-700 to-cyan-700 px-6 sm:px-8 py-7 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3 backdrop-blur-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Sistem Ujian Berbasis Komputer Anti-Cheat
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Asesmen Akhir: Fungsi Linear &amp; Non-Linear</h2>
+          <p class="text-indigo-100 text-sm mt-1.5">
+            Matematika Kelas IX SMP • Sifat Ujian: Individu (30 Menit Asesmen + 30 Menit Jurnal Refleksi).
+          </p>
+        </div>
+
+        <!-- Form Identitas -->
+        <form id="login-form" class="p-6 sm:p-8 space-y-5">
+          <div>
+            <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Murid</label>
+            <input id="student-name" type="text" required placeholder="Contoh: Andi Pratama"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-sm sm:text-base" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas</label>
+              <select id="student-class" required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-sm sm:text-base">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="IX A">IX A</option>
+                <option value="IX B">IX B</option>
+                <option value="IX C">IX C</option>
+                <option value="IX D">IX D</option>
+                <option value="IX E">IX E</option>
+                <option value="IX F">IX F</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="exam-date" class="block text-sm font-semibold text-slate-700 mb-1.5">Tanggal Ujian</label>
+              <input id="exam-date" type="date" required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-sm sm:text-base" />
+            </div>
+          </div>
+
+          <!-- Petunjuk & Aturan Anti-Cheat -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <h3 class="text-sm font-bold text-amber-900 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              Petunjuk Pengerjaan &amp; Peraturan Anti-Cheat
+            </h3>
+            <ul class="text-xs sm:text-sm text-amber-800 space-y-1.5 list-disc list-inside">
+              <li>Terdapat <strong>2 Soal Analisis Kontekstual</strong> (Tabel, Grafik Kartesius Interaktif, &amp; Kesimpulan) serta <strong>Jurnal Refleksi</strong>.</li>
+              <li>Durasi total: <strong>60 menit</strong> (30 menit Asesmen + 30 menit Jurnal Refleksi).</li>
+              <li>Sistem akan mengaktifkan <strong>Mode Layar Penuh (Fullscreen)</strong> secara otomatis.</li>
+              <li><strong>Dilarang berpindah tab, membuka aplikasi lain, keluar layar penuh, atau menyalin soal.</strong></li>
+              <li>Mencapai <strong>3 kali pelanggaran</strong> akan mengunci &amp; mengumpulkan ujian secara otomatis ke server online!</li>
+            </ul>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+            <span>Mulai Asesmen Sekarang</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 2: HALAMAN UJIAN AKTIF (ANTI-CHEAT)
+         ======================================================= -->
+    <section id="view-exam" class="hidden space-y-5 animate-fade-in">
+      <!-- Bar Status Ujian -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center text-sm" id="exam-avatar">
+            IX
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm sm:text-base" id="exam-student-info">Nama Murid</div>
+            <div class="text-xs text-slate-500 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 font-semibold">Fungsi Linear &amp; Non-Linear</span>
+              <span>• Bobot 50/soal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <!-- Status Pelanggaran -->
+          <div id="violation-badge" class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span>Pelanggaran: <span id="violation-count">0</span>/3</span>
+          </div>
+
+          <!-- Timer -->
+          <div id="timer-box" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono font-bold text-sm sm:text-base flex items-center gap-2">
+            <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="exam-timer">60:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout Soal & Navigasi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Area Konten Soal -->
+        <div class="lg:col-span-8 space-y-5">
+
+          <!-- =================================================
+               SOAL 1: ANALISIS DATA PERTUMBUHAN
+               ================================================= -->
+          <div id="step-soal-1" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Soal 1 dari 2</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Analisis Data Pertumbuhan</h3>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">Skor Maks: 50 Poin</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+              Seorang dokter anak mencatat rata-rata pertumbuhan tinggi badan seorang balita dalam fase pertumbuhan stabil.
+              Pada <strong>usia 1 tahun</strong>, tingginya adalah <strong>75 cm</strong>.
+              Setiap bertambah usia <strong>1 tahun</strong>, tinggi badannya bertambah secara konstan sebesar <strong>5 cm</strong>.
+            </div>
+
+            <!-- Bagian 1A: Tabel -->
+            <div class="space-y-3">
+              <h4 class="text-sm sm:text-base font-bold text-slate-900">
+                A. Lengkapilah tabel pertumbuhan tinggi badan anak tersebut dari usia 1 hingga 5 tahun!
+              </h4>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-indigo-50/70 text-indigo-950 text-xs font-bold">
+                      <th class="px-4 py-3 border-b border-slate-200">Usia (x) — tahun</th>
+                      <th class="px-4 py-3 border-b border-slate-200">Tinggi Badan (y) — cm</th>
+                      <th class="px-4 py-3 border-b border-slate-200">Titik Koordinat (x, y)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="bg-slate-50/70">
+                      <td class="px-4 py-3 font-bold text-slate-700">1</td>
+                      <td class="px-4 py-3 font-semibold text-slate-700">75</td>
+                      <td class="px-4 py-3 font-mono text-slate-700">(1, 75)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2.5 font-bold text-slate-700">2</td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-y2" type="text" inputmode="decimal" placeholder="Isi tinggi..."
+                          class="w-full max-w-[140px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium" />
+                      </td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-c2" type="text" placeholder="(2, ...)"
+                          class="w-full max-w-[150px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2.5 font-bold text-slate-700">3</td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-y3" type="text" inputmode="decimal" placeholder="Isi tinggi..."
+                          class="w-full max-w-[140px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium" />
+                      </td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-c3" type="text" placeholder="(3, ...)"
+                          class="w-full max-w-[150px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2.5 font-bold text-slate-700">4</td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-y4" type="text" inputmode="decimal" placeholder="Isi tinggi..."
+                          class="w-full max-w-[140px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium" />
+                      </td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-c4" type="text" placeholder="(4, ...)"
+                          class="w-full max-w-[150px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2.5 font-bold text-slate-700">5</td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-y5" type="text" inputmode="decimal" placeholder="Isi tinggi..."
+                          class="w-full max-w-[140px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium" />
+                      </td>
+                      <td class="px-4 py-2.5">
+                        <input id="s1-c5" type="text" placeholder="(5, ...)"
+                          class="w-full max-w-[150px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bagian 1B: Grafik Kartesius Interaktif -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm sm:text-base font-bold text-slate-900">
+                    B. Gambarlah grafik dari titik-titik koordinat di atas pada diagram Kartesius!
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Klik/ketuk langsung pada bidang Kartesius untuk menaruh 5 titik (Usia 1 s.d. 5). Garis akan otomatis menghubungkan titik secara berurutan.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btn-s1-undo" type="button"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                    ↶ Hapus Terakhir
+                  </button>
+                  <button id="btn-s1-reset" type="button"
+                    class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 transition">
+                    Reset Grafik
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-white p-2 sm:p-3 shadow-inner">
+                <canvas id="canvas-s1" class="cartesian-canvas rounded-xl"></canvas>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+                <span>Titik terplot: <strong id="s1-points-list" class="font-mono text-indigo-700">Belum ada</strong></span>
+                <span class="text-slate-400">Sumbu X: Usia (tahun) | Sumbu Y: Tinggi (cm)</span>
+              </div>
+            </div>
+
+            <!-- Bagian 1C: Kesimpulan -->
+            <div class="space-y-3 pt-2 border-t border-slate-100">
+              <h4 class="text-sm sm:text-base font-bold text-slate-900">C. Kesimpulan Soal 1</h4>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Berdasarkan tabel dan grafik yang kamu buat, fenomena pertumbuhan ini termasuk ke dalam:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 cursor-pointer hover:border-indigo-300 transition has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/70">
+                  <input type="radio" name="s1-type" value="Linear" class="w-4 h-4 text-indigo-600 accent-indigo-600" />
+                  <span class="font-bold text-sm text-slate-800">Fungsi Linear</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 cursor-pointer hover:border-indigo-300 transition has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/70">
+                  <input type="radio" name="s1-type" value="Non-Linear" class="w-4 h-4 text-indigo-600 accent-indigo-600" />
+                  <span class="font-bold text-sm text-slate-800">Fungsi Non-Linear</span>
+                </label>
+              </div>
+
+              <div>
+                <label for="s1-reason" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  Alasan Matematikanya:
+                </label>
+                <textarea id="s1-reason" rows="3" placeholder="Jelaskan alasanmu berdasarkan pola perubahan tabel dan bentuk grafiknya..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               SOAL 2: ANALISIS LUAS TAMAN KOTA
+               ================================================= -->
+          <div id="step-soal-2" class="hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Soal 2 dari 2</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Analisis Luas Taman Kota</h3>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">Skor Maks: 50 Poin</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+              Pemerintah kota berencana membuat taman berbentuk lingkaran. Untuk menentukan anggaran rumput, mereka harus mengetahui luas taman dengan berbagai alternatif ukuran diameter.
+              <br />
+              <span class="text-xs sm:text-sm text-indigo-900 font-medium mt-1 inline-block">
+                Ingat: Jari-jari (<span class="math-inline">r</span>) adalah setengah dari diameter (<span class="math-inline">D</span>). Rumus Luas Lingkaran:
+                <strong class="math-inline">L = π × r<sup>2</sup></strong>. Gunakan <strong>π = 3,14</strong>.
+              </span>
+            </div>
+
+            <!-- Bagian 2A: Tabel -->
+            <div class="space-y-3">
+              <h4 class="text-sm sm:text-base font-bold text-slate-900">
+                A. Lengkapilah tabel alternatif luas taman di bawah ini!
+              </h4>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-cyan-50/80 text-slate-900 text-xs font-bold">
+                      <th class="px-3.5 py-3 border-b border-slate-200">Diameter (D)</th>
+                      <th class="px-3.5 py-3 border-b border-slate-200">Jari-jari (r)</th>
+                      <th class="px-3.5 py-3 border-b border-slate-200">Luas Taman (L) — m²</th>
+                      <th class="px-3.5 py-3 border-b border-slate-200">Titik Koordinat (r, L)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="bg-slate-50/70">
+                      <td class="px-3.5 py-3 font-semibold text-slate-700">2 m</td>
+                      <td class="px-3.5 py-3 font-bold text-slate-700">1 m</td>
+                      <td class="px-3.5 py-3 text-slate-700"><span class="math-inline">3,14 × 1<sup>2</sup> = </span><strong>3,14</strong></td>
+                      <td class="px-3.5 py-3 font-mono text-slate-700">(1; 3,14)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3.5 py-2.5 font-semibold text-slate-700">4 m</td>
+                      <td class="px-3.5 py-2.5 font-bold text-slate-700">2 m</td>
+                      <td class="px-3.5 py-2.5">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-xs text-slate-400 hidden sm:inline math-inline">3,14×2<sup>2</sup>=</span>
+                          <input id="s2-l2" type="text" inputmode="decimal" placeholder="12,56"
+                            class="w-full max-w-[115px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium" />
+                        </div>
+                      </td>
+                      <td class="px-3.5 py-2.5">
+                        <input id="s2-c2" type="text" placeholder="(2; ...)"
+                          class="w-full max-w-[140px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-3.5 py-2.5 font-semibold text-slate-700">6 m</td>
+                      <td class="px-3.5 py-2.5 font-bold text-slate-700">3 m</td>
+                      <td class="px-3.5 py-2.5">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-xs text-slate-400 hidden sm:inline math-inline">3,14×3<sup>2</sup>=</span>
+                          <input id="s2-l3" type="text" inputmode="decimal" placeholder="Isi luas..."
+                            class="w-full max-w-[115px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium" />
+                        </div>
+                      </td>
+                      <td class="px-3.5 py-2.5">
+                        <input id="s2-c3" type="text" placeholder="(3; ...)"
+                          class="w-full max-w-[140px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-3.5 py-2.5 font-semibold text-slate-700">8 m</td>
+                      <td class="px-3.5 py-2.5 font-bold text-slate-700">4 m</td>
+                      <td class="px-3.5 py-2.5">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-xs text-slate-400 hidden sm:inline math-inline">3,14×4<sup>2</sup>=</span>
+                          <input id="s2-l4" type="text" inputmode="decimal" placeholder="Isi luas..."
+                            class="w-full max-w-[115px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-medium" />
+                        </div>
+                      </td>
+                      <td class="px-3.5 py-2.5">
+                        <input id="s2-c4" type="text" placeholder="(4; ...)"
+                          class="w-full max-w-[140px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm font-mono" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bagian 2B: Grafik Kartesius Interaktif -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm sm:text-base font-bold text-slate-900">
+                    B. Gambarlah grafik dari titik-titik koordinat (r, L) di atas pada diagram Kartesius!
+                  </h4>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Klik/ketuk pada bidang Kartesius untuk menaruh 4 titik (r = 1, 2, 3, 4). Arahkan kursor untuk melihat koordinat yang tepat.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btn-s2-undo" type="button"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                    ↶ Hapus Terakhir
+                  </button>
+                  <button id="btn-s2-reset" type="button"
+                    class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 transition">
+                    Reset Grafik
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-white p-2 sm:p-3 shadow-inner">
+                <canvas id="canvas-s2" class="cartesian-canvas rounded-xl"></canvas>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+                <span>Titik terplot: <strong id="s2-points-list" class="font-mono text-cyan-700">Belum ada</strong></span>
+                <span class="text-slate-400">Sumbu X: Jari-jari (m) | Sumbu Y: Luas (m²)</span>
+              </div>
+            </div>
+
+            <!-- Bagian 2C: Kesimpulan -->
+            <div class="space-y-3 pt-2 border-t border-slate-100">
+              <h4 class="text-sm sm:text-base font-bold text-slate-900">C. Kesimpulan Soal 2</h4>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Berdasarkan tabel dan grafik yang kamu buat, perhitungan luas taman ini termasuk ke dalam:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 cursor-pointer hover:border-indigo-300 transition has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/70">
+                  <input type="radio" name="s2-type" value="Linear" class="w-4 h-4 text-indigo-600 accent-indigo-600" />
+                  <span class="font-bold text-sm text-slate-800">Fungsi Linear</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 cursor-pointer hover:border-indigo-300 transition has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/70">
+                  <input type="radio" name="s2-type" value="Non-Linear" class="w-4 h-4 text-indigo-600 accent-indigo-600" />
+                  <span class="font-bold text-sm text-slate-800">Fungsi Non-Linear</span>
+                </label>
+              </div>
+
+              <div>
+                <label for="s2-reason" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  Alasan Matematikanya:
+                </label>
+                <textarea id="s2-reason" rows="3" placeholder="Jelaskan alasanmu berdasarkan pola perubahan luas pada tabel dan bentuk grafiknya..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               BAGIAN 3: JURNAL REFLEKSI (ASSESSMENT AS LEARNING)
+               ================================================= -->
+          <div id="step-reflection" class="hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Assessment as Learning</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-1">Jurnal Refleksi (30 Menit)</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Bagian ini melihat pemaknaan pribadimu terhadap materi Fungsi Linear &amp; Non-Linear selama 5 pertemuan. Jawablah dengan jujur sesuai pemahamanmu sendiri.
+              </p>
+            </div>
+
+            <div>
+              <label for="ref-1" class="block text-sm font-semibold text-slate-700 mb-2 leading-relaxed">
+                1. Setelah melalui serangkaian pembelajaran dari pertemuan 1 hingga 5, menurut bahasamu sendiri,
+                <strong>apa perbedaan paling mendasar antara fungsi linear dan fungsi non-linear?</strong>
+              </label>
+              <textarea id="ref-1" rows="4" placeholder="Tuliskan penjelasanmu dengan bahasa sendiri..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label for="ref-2" class="block text-sm font-semibold text-slate-700 mb-2 leading-relaxed">
+                2. Matematika bukan sekadar angka, melainkan alat untuk membaca dunia.
+                <strong>Bagaimana pemahaman mengenai konsep grafik (linear dan non-linear) ini dapat bermanfaat dalam kehidupan nyatamu sehari-hari, atau mungkin untuk rencana masa depanmu/cita-citamu?</strong>
+                <span class="text-indigo-600">(Sebutkan contoh spesifik!)</span>
+              </label>
+              <textarea id="ref-2" rows="4" placeholder="Sebutkan contoh penerapan nyata atau kaitannya dengan cita-citamu..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-center text-xs sm:text-sm text-indigo-800 font-medium">
+              ~ Selamat Mengerjakan &amp; Terima Kasih Atas Usaha Kerasmu! ~
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi Bawah -->
+          <div class="flex items-center justify-between gap-3">
+            <button id="btn-prev" type="button"
+              class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+              ← Sebelumnya
+            </button>
+
+            <button id="btn-next" type="button"
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+              Selanjutnya →
+            </button>
+
+            <button id="btn-finish-exam" type="button"
+              class="hidden px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 transition">
+              Kumpulkan Asesmen ✓
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigasi -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">Navigasi Bagian</h3>
+
+            <button id="nav-step-0" type="button"
+              class="w-full py-3 px-4 rounded-xl border text-left text-sm font-bold transition flex items-center justify-between">
+              <span>1. Soal 1: Pertumbuhan</span>
+              <span id="dot-step-0" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </button>
+
+            <button id="nav-step-1" type="button"
+              class="w-full py-3 px-4 rounded-xl border text-left text-sm font-bold transition flex items-center justify-between">
+              <span>2. Soal 2: Luas Taman</span>
+              <span id="dot-step-1" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </button>
+
+            <button id="nav-step-2" type="button"
+              class="w-full py-3 px-4 rounded-xl border text-left text-sm font-bold transition flex items-center justify-between">
+              <span>3. Jurnal Refleksi</span>
+              <span id="dot-step-2" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </button>
+
+            <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Sudah diisi</div>
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Sebagian diisi</div>
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span> Belum diisi</div>
+            </div>
+
+            <button id="btn-sidebar-submit" type="button"
+              class="mt-3 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+              Selesai &amp; Kumpulkan
+            </button>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-2xl p-4 text-xs space-y-1.5">
+            <div class="font-bold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Pengawas Anti-Cheat Aktif
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+              Tetap berada di jendela ini. Klik kanan, salin-tempel, keluar layar penuh, dan perpindahan tab terpantau otomatis oleh sistem.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 3: HASIL PEROLEHAN MURID
+         ======================================================= -->
+    <section id="view-result" class="hidden max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 sm:px-8 py-8 text-white text-center">
+          <div id="result-save-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-3">
+            <span>Menyimpan hasil ke server online...</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Hasil Perolehan Asesmen</h2>
+          <p id="result-student-meta" class="text-emerald-100 text-sm mt-1">Nama • Kelas • Tanggal</p>
+
+          <div class="mt-6 inline-flex flex-col items-center justify-center bg-white text-slate-900 rounded-3xl px-10 py-5 shadow-lg">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Skor Otomatis</span>
+            <span id="result-score" class="text-5xl sm:text-6xl font-extrabold text-indigo-600 my-1">100</span>
+            <span id="result-predicate" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Sangat Baik</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Ringkasan Statistik -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 font-medium">Skor Soal 1</div>
+              <div id="result-s1-score" class="text-2xl font-extrabold text-indigo-600 mt-1">50/50</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 font-medium">Skor Soal 2</div>
+              <div id="result-s2-score" class="text-2xl font-extrabold text-cyan-600 mt-1">50/50</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 font-medium">Durasi</div>
+              <div id="result-duration" class="text-2xl font-extrabold text-slate-800 mt-1">15:00</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs text-slate-500 font-medium">Pelanggaran</div>
+              <div id="result-violations" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Status Kejujuran -->
+          <div id="result-integrity-box" class="p-4 rounded-2xl border text-sm"></div>
+
+          <!-- Rincian Evaluasi -->
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-3">Rincian Evaluasi &amp; Kunci Jawaban</h3>
+            <div id="result-review-list" class="space-y-4"></div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-back-home" type="button"
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-sm">
+              Kembali ke Halaman Utama
+            </button>
+            <button id="btn-result-teacher" type="button"
+              class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+              Lihat Rekap Online (Guru)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 4: DASHBOARD GURU (REKAP ONLINE REAL-TIME)
+         ======================================================= -->
+    <section id="view-teacher" class="hidden space-y-6 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Dashboard Rekap Nilai Online</h2>
+          <p class="text-sm text-slate-500">Asesmen Fungsi Linear &amp; Non-Linear — tersinkron <em>real-time</em>.</p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button id="btn-change-photo-teacher" type="button"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Ganti Foto Profil</span>
+          </button>
+          <button id="btn-export-csv" type="button"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Unduh CSV (Excel)</span>
+          </button>
+          <button id="btn-exit-teacher" type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            ← Kembali ke Ujian
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Statistik -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Total Peserta</div>
+          <div id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Rata-rata Nilai</div>
+          <div id="stat-avg" class="text-3xl font-extrabold text-indigo-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Nilai Tertinggi</div>
+          <div id="stat-max" class="text-3xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Terdeteksi Pelanggaran</div>
+          <div id="stat-flagged" class="text-3xl font-extrabold text-rose-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Filter & Pencarian -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+        <input id="filter-search" type="text" placeholder="Cari nama murid..."
+          class="flex-1 min-w-[200px] px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none" />
+        <select id="filter-class"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-indigo-500 outline-none">
+          <option value="ALL">Semua Kelas</option>
+          <option value="IX A">IX A</option>
+          <option value="IX B">IX B</option>
+          <option value="IX C">IX C</option>
+          <option value="IX D">IX D</option>
+          <option value="IX E">IX E</option>
+          <option value="IX F">IX F</option>
+        </select>
+      </div>
+
+      <!-- Tabel Hasil Murid -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-5 py-3.5">Waktu</th>
+                <th class="px-5 py-3.5">Nama Murid</th>
+                <th class="px-5 py-3.5">Kelas</th>
+                <th class="px-5 py-3.5 text-center">Soal 1</th>
+                <th class="px-5 py-3.5 text-center">Soal 2</th>
+                <th class="px-5 py-3.5 text-center">Total</th>
+                <th class="px-5 py-3.5 text-center">Kejujuran</th>
+                <th class="px-5 py-3.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-table-body" class="divide-y divide-slate-100 text-sm">
+              <tr>
+                <td colspan="8" class="px-5 py-10 text-center text-slate-400">Memuat data online...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL PERINGATAN ANTI-CHEAT
+       ========================================================= -->
+  <div id="modal-warning" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-rose-500 animate-fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-center text-rose-700">Peringatan Anti-Cheat!</h3>
+      <p id="warning-message" class="text-sm text-slate-600 text-center mt-2 leading-relaxed"></p>
+      <div class="mt-4 p-3 rounded-xl bg-rose-50 text-center text-xs font-bold text-rose-700">
+        Pelanggaran Tercatat: <span id="warning-counter">1</span> dari 3 (Batas Maksimal)
+      </div>
+      <button id="btn-resume-fullscreen" type="button"
+        class="mt-5 w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition shadow-sm">
+        Kembali ke Layar Penuh &amp; Lanjutkan
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI KUMPULKAN UJIAN
+       ========================================================= -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-fade-in">
+      <h3 class="text-lg font-extrabold text-slate-900">Kumpulkan Asesmen Sekarang?</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button id="btn-cancel-submit" type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          Batal
+        </button>
+        <button id="btn-confirm-submit" type="button"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL LOGIN DASHBOARD GURU
+       ========================================================= -->
+  <div id="modal-teacher-pin" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl animate-fade-in">
+      <h3 class="text-lg font-extrabold text-slate-900">Akses Dashboard Guru</h3>
+      <p class="text-xs text-slate-500 mt-1">Masukkan PIN Guru untuk melihat rekap nilai online seluruh murid. <span class="font-semibold text-indigo-600">(PIN Default: 1234)</span></p>
+      <form id="teacher-pin-form" class="mt-4 space-y-4">
+        <input id="teacher-pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN..."
+          class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg tracking-widest font-bold focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none" />
+        <p id="teacher-pin-error" class="hidden text-xs text-rose-600 font-semibold text-center">PIN salah. Silakan coba lagi.</p>
+        <div class="flex items-center justify-end gap-2">
+          <button id="btn-cancel-pin" type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+            Batal
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            Masuk
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DETAIL JAWABAN MURID (UNTUK GURU)
+       ========================================================= -->
+  <div id="modal-detail" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 id="detail-title" class="font-extrabold text-slate-900 text-base">Detail Hasil Murid</h3>
+          <p id="detail-subtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="btn-close-detail" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div id="detail-body" class="p-6 overflow-y-auto space-y-5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFIKASI
+       ========================================================= -->
+  <div id="toast" class="hidden fixed bottom-14 left-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
+
+  <!-- =========================================================
+       GAMBAR MENGAMBANG (FLOATING PHOTO) DI KAKI LAYAR KANAN
+       ========================================================= -->
+  <div id="floating-photo-widget" class="fixed bottom-12 right-3 sm:right-5 z-40 flex flex-col items-end">
+    <div id="floating-photo-card" class="group relative animate-float">
+      <button id="btn-minimize-photo" type="button" title="Sembunyikan foto"
+        class="absolute -top-2 -left-2 z-20 w-6 h-6 rounded-full bg-slate-900/90 hover:bg-rose-600 text-white text-xs font-bold flex items-center justify-center shadow-md border border-white/30 transition">
+        &minus;
+      </button>
+
+      <div id="floating-photo-trigger" title="Foto Profil Pak Ammank (klik untuk mengganti foto)"
+        class="relative p-1 rounded-2xl bg-gradient-to-br from-indigo-500 via-cyan-400 to-amber-400 shadow-[0_10px_28px_rgba(15,23,42,0.35)] cursor-pointer transition-transform duration-300 hover:scale-105">
+        <div class="relative w-20 sm:w-24 aspect-[3/4] rounded-xl overflow-hidden bg-slate-800">
+          <img id="floating-photo-img"
+            src="https://i.imgur.com/pLPTWkW.jpg"
+            alt="Pak Ammank"
+            referrerpolicy="no-referrer"
+            onerror="if (!this.dataset.retryPng) { this.dataset.retryPng = '1'; this.src = 'https://i.imgur.com/pLPTWkW.png'; } else { this.onerror = null; this.src = 'https://placehold.co/180x240/1e293b/fbbf24?text=Pak+Ammank'; }"
+            class="w-full h-full object-cover object-top select-none" />
+
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent px-1.5 pt-4 pb-1 text-center">
+            <span class="block text-[10px] sm:text-[11px] font-bold text-white leading-tight drop-shadow">Pak Ammank</span>
+          </div>
+
+          <div id="floating-photo-hover" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-2 text-center">
+            <svg class="w-5 h-5 text-amber-300 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="text-[9px] font-semibold text-white leading-tight">Ganti Foto</span>
+          </div>
+        </div>
+      </div>
+
+      <input id="floating-photo-input" type="file" accept="image/*" class="hidden" />
+    </div>
+
+    <button id="btn-restore-photo" type="button" title="Tampilkan Foto Pak Ammank"
+      class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-slate-900 text-white text-xs font-bold shadow-lg border border-indigo-400/50 hover:scale-105 transition">
+      <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+      <span>Foto</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       RUNNING TEXT KAKI LAYAR (FOOTER)
+       ========================================================= -->
+  <footer class="marquee-wrapper fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-t border-indigo-500/30 shadow-[0_-4px_20px_rgba(15,23,42,0.25)] overflow-hidden">
+    <div class="relative flex items-center h-10">
+      <div class="relative z-10 hidden sm:flex items-center gap-2 px-4 h-full bg-indigo-600 text-white text-xs font-extrabold tracking-wider uppercase shrink-0 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        <span>CBT MATH</span>
+      </div>
+
+      <div class="relative flex-1 overflow-hidden">
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-slate-900 to-transparent z-10"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-900 to-transparent z-10"></div>
+
+        <div class="marquee-track items-center text-xs sm:text-sm font-semibold tracking-wide text-indigo-100">
+          <div class="flex items-center gap-6 px-6 whitespace-nowrap">
+            <span class="inline-flex items-center gap-2">
+              <span class="text-amber-300">✦</span>
+              <span class="text-white font-bold">SMP YPS SINGKOLE</span>
+              <span class="text-indigo-400">|</span>
+              <span class="text-cyan-300 font-bold">CBT Math</span>
+              <span class="text-indigo-400">|</span>
+              <span>Dikembangkan oleh <strong class="text-amber-300">Pak Ammank</strong></span>
+              <span class="text-indigo-400">|</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-500/30 border border-indigo-400/40 text-indigo-100 text-xs font-bold">2026</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="text-amber-300">✦</span>
+              <span class="text-white font-bold">SMP YPS SINGKOLE</span>
+              <span class="text-indigo-400">|</span>
+              <span class="text-cyan-300 font-bold">CBT Math</span>
+              <span class="text-indigo-400">|</span>
+              <span>Dikembangkan oleh <strong class="text-amber-300">Pak Ammank</strong></span>
+              <span class="text-indigo-400">|</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-500/30 border border-indigo-400/40 text-indigo-100 text-xs font-bold">2026</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-6 px-6 whitespace-nowrap" aria-hidden="true">
+            <span class="inline-flex items-center gap-2">
+              <span class="text-amber-300">✦</span>
+              <span class="text-white font-bold">SMP YPS SINGKOLE</span>
+              <span class="text-indigo-400">|</span>
+              <span class="text-cyan-300 font-bold">CBT Math</span>
+              <span class="text-indigo-400">|</span>
+              <span>Dikembangkan oleh <strong class="text-amber-300">Pak Ammank</strong></span>
+              <span class="text-indigo-400">|</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-500/30 border border-indigo-400/40 text-indigo-100 text-xs font-bold">2026</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="text-amber-300">✦</span>
+              <span class="text-white font-bold">SMP YPS SINGKOLE</span>
+              <span class="text-indigo-400">|</span>
+              <span class="text-cyan-300 font-bold">CBT Math</span>
+              <span class="text-indigo-400">|</span>
+              <span>Dikembangkan oleh <strong class="text-amber-300">Pak Ammank</strong></span>
+              <span class="text-indigo-400">|</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-500/30 border border-indigo-400/40 text-indigo-100 text-xs font-bold">2026</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SCRIPT UTAMA (KARTESIUS INTERAKTIF + ANTI-CHEAT + FIREBASE)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================
+       KONFIGURASI UTAMA & FIREBASE
+       ========================================================= */
+    const TEACHER_PIN = "1234";
+    const EXAM_DURATION_SEC = 60 * 60; // 60 menit (30 menit Asesmen + 30 menit Jurnal Refleksi)
+    const MAX_VIOLATIONS = 3;
+    const LOCAL_RESULTS_KEY = "cbt_fungsi_linear_results_v1";
+
+    // Konfigurasi Firebase untuk proyek fungsilinear-nonlinear
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCyb9_IDhIlqU741abklvn2tYNqT0Ta65U",
+      authDomain: "fungsilinear-nonlinear.firebaseapp.com",
+      projectId: "fungsilinear-nonlinear",
+      storageBucket: "fungsilinear-nonlinear.firebasestorage.app",
+      messagingSenderId: "640375951881",
+      appId: "1:640375951881:web:dc5f103bc412f3e56d9ed8"
+    };
+
+    let db = null;
+    let auth = null;
+    let appId = "cbt-fungsi-linear-nonlinear";
+    let isCloudReady = false;
+    let unsubscribeTeacher = null;
+    let allResults = [];
+
+    let examState = {
+      active: false,
+      studentName: "",
+      studentClass: "",
+      examDate: "",
+      currentStep: 0, // 0: Soal 1, 1: Soal 2, 2: Jurnal Refleksi
+      violations: 0,
+      violationLogs: [],
+      startTime: 0,
+      remainingSec: EXAM_DURATION_SEC,
+      timerId: null,
+      lastViolationTs: 0
+    };
+
+    /* =========================================================
+       ELEMEN DOM & UTILITAS
+       ========================================================= */
+    const views = {
+      login: document.getElementById("view-login"),
+      exam: document.getElementById("view-exam"),
+      result: document.getElementById("view-result"),
+      teacher: document.getElementById("view-teacher")
+    };
+
+    const btnOpenTeacher = document.getElementById("btn-open-teacher");
+    const loginForm = document.getElementById("login-form");
+    const toastEl = document.getElementById("toast");
+
+    // Set default tanggal hari ini
+    document.getElementById("exam-date").value = new Date().toISOString().slice(0, 10);
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 3200);
+    }
+
+    function showView(name) {
+      Object.entries(views).forEach(([key, el]) => {
+        el.classList.toggle("hidden", key !== name);
+      });
+      btnOpenTeacher.classList.toggle("hidden", name === "exam");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (name === "exam") {
+        setTimeout(() => {
+          graph1.resize();
+          graph2.resize();
+        }, 60);
+      }
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatDateTime(ts) {
+      try {
+        return new Date(ts).toLocaleString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch {
+        return "-";
+      }
+    }
+
+    function parseNum(str) {
+      if (str === null || str === undefined) return NaN;
+      const cleaned = String(str).trim().replace(",", ".").replace(/[^0-9.-]/g, "");
+      return cleaned === "" ? NaN : parseFloat(cleaned);
+    }
+
+    // Parsing koordinat fleksibel seperti "(2, 80)", "(2; 12,56)", "2, 80"
+    function parseCoordPair(str) {
+      if (!str) return null;
+      const cleaned = String(str).trim().replace(/[()]/g, "");
+      // Jika menggunakan titik koma (format desimal koma Indonesia: 2; 12,56)
+      let parts = cleaned.includes(";") ? cleaned.split(";") : cleaned.split(",");
+      if (parts.length === 3) {
+        // Misal user ketik "(2, 12,56)" -> gabungkan 12 dan 56
+        parts = [parts[0], `${parts[1]}.${parts[2]}`];
+      }
+      if (parts.length !== 2) return null;
+      const x = parseNum(parts[0]);
+      const y = parseNum(parts[1]);
+      if (Number.isNaN(x) || Number.isNaN(y)) return null;
+      return { x, y };
+    }
+
+    /* =========================================================
+       KELAS DIAGRAM KARTESIUS INTERAKTIF (RESPONSIF & TOUCH)
+       ========================================================= */
+    class CartesianGraph {
+      constructor(canvasId, config) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext("2d");
+        this.config = config;
+        this.points = [];
+        this.hoverPoint = null;
+        this.pad = { top: 26, right: 24, bottom: 44, left: 56 };
+        this.bindEvents();
+      }
+
+      resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const cssWidth = Math.max(260, Math.floor(rect.width - 16));
+        const cssHeight = Math.min(340, Math.max(240, Math.round(cssWidth * 0.56)));
+        const dpr = window.devicePixelRatio || 1;
+        this.cssWidth = cssWidth;
+        this.cssHeight = cssHeight;
+        this.canvas.style.width = `${cssWidth}px`;
+        this.canvas.style.height = `${cssHeight}px`;
+        this.canvas.width = Math.round(cssWidth * dpr);
+        this.canvas.height = Math.round(cssHeight * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.draw();
+      }
+
+      dataToPixel(x, y) {
+        const { xMin, xMax, yMin, yMax } = this.config;
+        const plotW = this.cssWidth - this.pad.left - this.pad.right;
+        const plotH = this.cssHeight - this.pad.top - this.pad.bottom;
+        const px = this.pad.left + ((x - xMin) / (xMax - xMin)) * plotW;
+        const py = this.pad.top + (1 - (y - yMin) / (yMax - yMin)) * plotH;
+        return { px, py };
+      }
+
+      pixelToData(px, py) {
+        const { xMin, xMax, yMin, yMax, snapX, snapY } = this.config;
+        const plotW = this.cssWidth - this.pad.left - this.pad.right;
+        const plotH = this.cssHeight - this.pad.top - this.pad.bottom;
+        let x = xMin + ((px - this.pad.left) / plotW) * (xMax - xMin);
+        let y = yMin + (1 - (py - this.pad.top) / plotH) * (yMax - yMin);
+        x = Math.min(xMax, Math.max(xMin, x));
+        y = Math.min(yMax, Math.max(yMin, y));
+        if (snapX) x = Math.round(x / snapX) * snapX;
+        if (snapY) y = Math.round(y / snapY) * snapY;
+        x = Number(x.toFixed(2));
+        y = Number(y.toFixed(2));
+        return { x, y };
+      }
+
+      addOrReplacePoint(x, y) {
+        // Jika sudah ada titik pada nilai x yang sama, ganti nilainya agar rapi
+        const existingIdx = this.points.findIndex((p) => Math.abs(p.x - x) < 0.01);
+        if (existingIdx >= 0) {
+          this.points[existingIdx] = { x, y };
+        } else {
+          if (this.points.length >= this.config.maxPoints) {
+            showToast(`Maksimal ${this.config.maxPoints} titik. Klik "Hapus Terakhir" atau klik ulang di sumbu X yang sama untuk mengubah titik.`);
+            return;
+          }
+          this.points.push({ x, y });
+        }
+        this.points.sort((a, b) => a.x - b.x);
+        this.draw();
+        if (this.config.onChange) this.config.onChange(this.points);
+      }
+
+      undo() {
+        this.points.pop();
+        this.draw();
+        if (this.config.onChange) this.config.onChange(this.points);
+      }
+
+      reset() {
+        this.points = [];
+        this.draw();
+        if (this.config.onChange) this.config.onChange(this.points);
+      }
+
+      getCanvasCoords(clientX, clientY) {
+        const rect = this.canvas.getBoundingClientRect();
+        return {
+          px: clientX - rect.left,
+          py: clientY - rect.top
+        };
+      }
+
+      bindEvents() {
+        const handlePlot = (clientX, clientY) => {
+          const { px, py } = this.getCanvasCoords(clientX, clientY);
+          const { x, y } = this.pixelToData(px, py);
+          // Abaikan klik pada x = 0 agar murid memplot x = 1..5 atau 1..4
+          if (x < this.config.minPlotX) return;
+          this.addOrReplacePoint(x, y);
+        };
+
+        this.canvas.addEventListener("mousemove", (e) => {
+          const { px, py } = this.getCanvasCoords(e.clientX, e.clientY);
+          this.hoverPoint = this.pixelToData(px, py);
+          this.draw();
+        });
+
+        this.canvas.addEventListener("mouseleave", () => {
+          this.hoverPoint = null;
+          this.draw();
+        });
+
+        this.canvas.addEventListener("click", (e) => {
+          handlePlot(e.clientX, e.clientY);
+        });
+
+        this.canvas.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          const t = e.touches[0];
+          if (t) handlePlot(t.clientX, t.clientY);
+        }, { passive: false });
+      }
+
+      draw() {
+        const ctx = this.ctx;
+        if (!this.cssWidth || !this.cssHeight) return;
+        const { xMin, xMax, xStep, yMin, yMax, yStep, xLabel, yLabel, lineColor } = this.config;
+        const plotW = this.cssWidth - this.pad.left - this.pad.right;
+        const plotH = this.cssHeight - this.pad.top - this.pad.bottom;
+
+        ctx.clearRect(0, 0, this.cssWidth, this.cssHeight);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, this.cssWidth, this.cssHeight);
+
+        // Grid vertikal
+        ctx.lineWidth = 1;
+        ctx.font = "11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+
+        for (let x = xMin; x <= xMax; x += xStep) {
+          const { px } = this.dataToPixel(x, yMin);
+          ctx.strokeStyle = x === xMin ? "#334155" : "#e2e8f0";
+          ctx.beginPath();
+          ctx.moveTo(px, this.pad.top);
+          ctx.lineTo(px, this.pad.top + plotH);
+          ctx.stroke();
+
+          ctx.fillStyle = "#475569";
+          ctx.fillText(String(x), px, this.pad.top + plotH + 7);
+        }
+
+        // Grid horizontal
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        for (let y = yMin; y <= yMax; y += yStep) {
+          const { py } = this.dataToPixel(xMin, y);
+          ctx.strokeStyle = y === yMin ? "#334155" : "#e2e8f0";
+          ctx.beginPath();
+          ctx.moveTo(this.pad.left, py);
+          ctx.lineTo(this.pad.left + plotW, py);
+          ctx.stroke();
+
+          ctx.fillStyle = "#475569";
+          ctx.fillText(String(y), this.pad.left - 8, py);
+        }
+
+        // Label Sumbu
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "bold 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(xLabel, this.pad.left + plotW / 2, this.cssHeight - 4);
+
+        ctx.save();
+        ctx.translate(14, this.pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(yLabel, 0, 0);
+        ctx.restore();
+
+        // Garis penghubung antar titik
+        if (this.points.length >= 2) {
+          ctx.strokeStyle = lineColor || "#4f46e5";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          this.points.forEach((pt, idx) => {
+            const { px, py } = this.dataToPixel(pt.x, pt.y);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+        }
+
+        // Titik yang sudah diplot
+        this.points.forEach((pt) => {
+          const { px, py } = this.dataToPixel(pt.x, pt.y);
+          ctx.fillStyle = lineColor || "#4f46e5";
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Label koordinat di atas titik
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 10px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(`(${pt.x}; ${pt.y})`, px, py - 9);
+        });
+
+        // Preview hover kursor
+        if (this.hoverPoint && this.hoverPoint.x >= this.config.minPlotX) {
+          const { px, py } = this.dataToPixel(this.hoverPoint.x, this.hoverPoint.y);
+          ctx.fillStyle = "rgba(79, 70, 229, 0.25)";
+          ctx.beginPath();
+          ctx.arc(px, py, 8, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tooltip koordinat
+          const label = `(${this.hoverPoint.x}; ${this.hoverPoint.y})`;
+          ctx.font = "600 10px Inter, sans-serif";
+          const tw = ctx.measureText(label).width + 12;
+          const tx = Math.min(this.cssWidth - tw - 6, Math.max(6, px + 10));
+          const ty = Math.max(6, py - 24);
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.roundRect(tx, ty, tw, 18, 6);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(label, tx + 6, ty + 9);
+        }
+      }
+    }
+
+    // Inisialisasi 2 Grafik Kartesius Interaktif
+    const graph1 = new CartesianGraph("canvas-s1", {
+      xMin: 0, xMax: 6, xStep: 1,
+      yMin: 70, yMax: 100, yStep: 5,
+      snapX: 1, snapY: 5,
+      minPlotX: 1, maxPoints: 5,
+      xLabel: "Usia (x) — tahun",
+      yLabel: "Tinggi Badan (y) — cm",
+      lineColor: "#4f46e5",
+      onChange: (pts) => {
+        document.getElementById("s1-points-list").textContent =
+          pts.length ? pts.map((p) => `(${p.x}, ${p.y})`).join("  ") : "Belum ada";
+        updateStepNav();
+      }
+    });
+
+    const graph2 = new CartesianGraph("canvas-s2", {
+      xMin: 0, xMax: 5, xStep: 1,
+      yMin: 0, yMax: 60, yStep: 10,
+      snapX: 1, snapY: 0.5,
+      minPlotX: 1, maxPoints: 4,
+      xLabel: "Jari-jari (r) — meter",
+      yLabel: "Luas Taman (L) — m²",
+      lineColor: "#0891b2",
+      onChange: (pts) => {
+        document.getElementById("s2-points-list").textContent =
+          pts.length ? pts.map((p) => `(${p.x}; ${p.y})`).join("  ") : "Belum ada";
+        updateStepNav();
+      }
+    });
+
+    document.getElementById("btn-s1-undo").addEventListener("click", () => graph1.undo());
+    document.getElementById("btn-s1-reset").addEventListener("click", () => graph1.reset());
+    document.getElementById("btn-s2-undo").addEventListener("click", () => graph2.undo());
+    document.getElementById("btn-s2-reset").addEventListener("click", () => graph2.reset());
+
+    window.addEventListener("resize", () => {
+      if (examState.active) {
+        graph1.resize();
+        graph2.resize();
+      }
+    });
+
+    /* =========================================================
+       PENYIMPANAN LOKAL & FIREBASE ONLINE
+       ========================================================= */
+    function loadLocalResults() {
+      try {
+        const raw = localStorage.getItem(LOCAL_RESULTS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalResult(record) {
+      try {
+        const list = loadLocalResults();
+        list.unshift(record);
+        localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn("LocalStorage restricted:", e);
+      }
+    }
+
+    function deleteLocalResult(id) {
+      try {
+        const list = loadLocalResults().filter((r) => r.id !== id);
+        localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(list));
+      } catch {
+        // Abaikan
+      }
+    }
+
+    async function initFirebase() {
+      const dot = document.getElementById("cloud-dot");
+      const text = document.getElementById("cloud-text");
+
+      try {
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          firebaseConfig = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        } else if (MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId) {
+          firebaseConfig = MANUAL_FIREBASE_CONFIG;
+        }
+
+        if (!firebaseConfig) {
+          throw new Error("Konfigurasi cloud tidak tersedia.");
+        }
+        if (typeof __app_id !== "undefined" && __app_id) {
+          appId = __app_id;
+        }
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        isCloudReady = true;
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        text.textContent = "Online Tersinkron";
+        listenTeacherResults();
+      } catch (err) {
+        console.warn("Firebase init fallback:", err.message);
+        isCloudReady = false;
+        dot.className = "w-2 h-2 rounded-full bg-amber-500";
+        text.textContent = "Mode Lokal";
+        allResults = loadLocalResults();
+        renderTeacherTable();
+      }
+    }
+
+    function getResultsCollectionRef() {
+      return collection(db, "artifacts", appId, "public", "data", "cbt_results");
+    }
+
+    function listenTeacherResults() {
+      if (!isCloudReady || !db) {
+        allResults = loadLocalResults();
+        renderTeacherTable();
+        return;
+      }
+
+      if (unsubscribeTeacher) unsubscribeTeacher();
+      unsubscribeTeacher = onSnapshot(
+        getResultsCollectionRef(),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          items.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+          allResults = items;
+          renderTeacherTable();
+        },
+        (err) => {
+          console.warn("Firestore snapshot fallback:", err.message);
+          allResults = loadLocalResults();
+          renderTeacherTable();
+        }
+      );
+    }
+
+    async function saveExamResultOnline(record) {
+      const badge = document.getElementById("result-save-badge");
+      const localRecord = { id: "local_" + Date.now(), ...record };
+      saveLocalResult(localRecord);
+
+      if (isCloudReady && db) {
+        try {
+          await addDoc(getResultsCollectionRef(), record);
+          badge.innerHTML = `<span>✓ Hasil berhasil terekam secara online</span>`;
+          return;
+        } catch (err) {
+          console.warn("Gagal simpan cloud, gunakan lokal:", err.message);
+        }
+      }
+
+      allResults = loadLocalResults();
+      renderTeacherTable();
+      badge.innerHTML = `<span>✓ Hasil tersimpan (Mode Lokal)</span>`;
+    }
+
+    /* =========================================================
+       NAVIGASI LANGKAH (SOAL 1 -> SOAL 2 -> REFLEKSI)
+       ========================================================= */
+    const stepEls = [
+      document.getElementById("step-soal-1"),
+      document.getElementById("step-soal-2"),
+      document.getElementById("step-reflection")
+    ];
+
+    function renderStep(idx) {
+      examState.currentStep = idx;
+      stepEls.forEach((el, i) => el.classList.toggle("hidden", i !== idx));
+
+      document.getElementById("btn-prev").disabled = idx === 0;
+      document.getElementById("btn-next").classList.toggle("hidden", idx === 2);
+      document.getElementById("btn-finish-exam").classList.toggle("hidden", idx !== 2);
+
+      updateStepNav();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (idx === 0) setTimeout(() => graph1.resize(), 40);
+      if (idx === 1) setTimeout(() => graph2.resize(), 40);
+    }
+
+    function getStepCompletion() {
+      const s1Inputs = ["s1-y2", "s1-y3", "s1-y4", "s1-y5", "s1-c2", "s1-c3", "s1-c4", "s1-c5"]
+        .filter((id) => document.getElementById(id).value.trim() !== "").length;
+      const s1Type = document.querySelector('input[name="s1-type"]:checked');
+      const s1Done = s1Inputs === 8 && graph1.points.length === 5 && Boolean(s1Type);
+      const s1Partial = s1Inputs > 0 || graph1.points.length > 0 || Boolean(s1Type);
+
+      const s2Inputs = ["s2-l2", "s2-l3", "s2-l4", "s2-c2", "s2-c3", "s2-c4"]
+        .filter((id) => document.getElementById(id).value.trim() !== "").length;
+      const s2Type = document.querySelector('input[name="s2-type"]:checked');
+      const s2Done = s2Inputs === 6 && graph2.points.length === 4 && Boolean(s2Type);
+      const s2Partial = s2Inputs > 0 || graph2.points.length > 0 || Boolean(s2Type);
+
+      const r1 = document.getElementById("ref-1").value.trim();
+      const r2 = document.getElementById("ref-2").value.trim();
+      const refDone = Boolean(r1 && r2);
+      const refPartial = Boolean(r1 || r2);
+
+      return [
+        s1Done ? "done" : s1Partial ? "partial" : "empty",
+        s2Done ? "done" : s2Partial ? "partial" : "empty",
+        refDone ? "done" : refPartial ? "partial" : "empty"
+      ];
+    }
+
+    function updateStepNav() {
+      const statuses = getStepCompletion();
+      [0, 1, 2].forEach((i) => {
+        const btn = document.getElementById(`nav-step-${i}`);
+        const dot = document.getElementById(`dot-step-${i}`);
+        const isCurrent = examState.currentStep === i;
+        btn.className = `w-full py-3 px-4 rounded-xl border text-left text-sm font-bold transition flex items-center justify-between ${
+          isCurrent
+            ? "border-indigo-600 bg-indigo-50 text-indigo-700 shadow-sm"
+            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+        }`;
+        dot.className = `w-2.5 h-2.5 rounded-full ${
+          statuses[i] === "done"
+            ? "bg-emerald-500"
+            : statuses[i] === "partial"
+            ? "bg-amber-400"
+            : "bg-slate-300"
+        }`;
+      });
+    }
+
+    // Update indikator navigasi saat mengetik
+    document.getElementById("view-exam").addEventListener("input", updateStepNav);
+    document.getElementById("view-exam").addEventListener("change", updateStepNav);
+
+    [0, 1, 2].forEach((i) => {
+      document.getElementById(`nav-step-${i}`).addEventListener("click", () => renderStep(i));
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (examState.currentStep > 0) renderStep(examState.currentStep - 1);
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (examState.currentStep < 2) renderStep(examState.currentStep + 1);
+    });
+
+    /* =========================================================
+       LOGIKA UJIAN & ANTI-CHEAT
+       ========================================================= */
+    function enterFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    }
+
+    function exitFullscreenSafe() {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function resetExamInputs() {
+      ["s1-y2", "s1-y3", "s1-y4", "s1-y5", "s1-c2", "s1-c3", "s1-c4", "s1-c5", "s1-reason",
+       "s2-l2", "s2-l3", "s2-l4", "s2-c2", "s2-c3", "s2-c4", "s2-reason", "ref-1", "ref-2"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      document.querySelectorAll('input[name="s1-type"], input[name="s2-type"]').forEach((r) => (r.checked = false));
+      graph1.reset();
+      graph2.reset();
+    }
+
+    function startExam(name, studentClass, examDate) {
+      resetExamInputs();
+      examState = {
+        active: true,
+        studentName: name.trim(),
+        studentClass,
+        examDate,
+        currentStep: 0,
+        violations: 0,
+        violationLogs: [],
+        startTime: Date.now(),
+        remainingSec: EXAM_DURATION_SEC,
+        timerId: null,
+        lastViolationTs: 0
+      };
+
+      document.getElementById("exam-student-info").textContent = `${examState.studentName} • ${examState.studentClass}`;
+      document.getElementById("exam-avatar").textContent = examState.studentClass.replace("IX ", "");
+      updateViolationUI();
+
+      document.body.classList.add("exam-locked");
+      document.getElementById("floating-photo-hover").classList.add("hidden");
+      showView("exam");
+      enterFullscreen();
+      renderStep(0);
+
+      clearInterval(examState.timerId);
+      document.getElementById("exam-timer").textContent = formatTime(examState.remainingSec);
+      examState.timerId = setInterval(() => {
+        examState.remainingSec -= 1;
+        document.getElementById("exam-timer").textContent = formatTime(examState.remainingSec);
+        if (examState.remainingSec <= 300) {
+          document.getElementById("timer-box").classList.add("bg-rose-600");
+        }
+        if (examState.remainingSec <= 0) {
+          clearInterval(examState.timerId);
+          finishExam("Waktu ujian telah habis (otomatis dikumpulkan).");
+        }
+      }, 1000);
+    }
+
+    function updateViolationUI() {
+      const countEl = document.getElementById("violation-count");
+      const badge = document.getElementById("violation-badge");
+      countEl.textContent = examState.violations;
+      if (examState.violations === 0) {
+        badge.className = "px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-bold flex items-center gap-1.5";
+      } else if (examState.violations < MAX_VIOLATIONS) {
+        badge.className = "px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold flex items-center gap-1.5";
+      } else {
+        badge.className = "px-3 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-700 text-xs sm:text-sm font-bold flex items-center gap-1.5";
+      }
+    }
+
+    function recordViolation(reason) {
+      if (!examState.active) return;
+      const now = Date.now();
+      if (now - examState.lastViolationTs < 1500) return;
+      examState.lastViolationTs = now;
+
+      examState.violations += 1;
+      const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      examState.violationLogs.push(`[${timeStr}] ${reason}`);
+      updateViolationUI();
+
+      if (examState.violations >= MAX_VIOLATIONS) {
+        document.getElementById("modal-warning").classList.add("hidden");
+        finishExam(`Batas pelanggaran tercapai (${MAX_VIOLATIONS}x): ${reason}`);
+      } else {
+        document.getElementById("warning-message").textContent = `Terdeteksi: ${reason}. Mohon tetap fokus di halaman ujian.`;
+        document.getElementById("warning-counter").textContent = examState.violations;
+        document.getElementById("modal-warning").classList.remove("hidden");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examState.active) recordViolation("Berpindah tab atau meminimalkan jendela browser");
+    });
+
+    window.addEventListener("blur", () => {
+      if (examState.active) recordViolation("Keluar dari fokus jendela ujian");
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && examState.active) recordViolation("Keluar dari mode Layar Penuh (Fullscreen)");
+    });
+
+    document.addEventListener("contextmenu", (e) => {
+      if (examState.active) {
+        e.preventDefault();
+        showToast("Klik kanan dinonaktifkan selama ujian!");
+      }
+    });
+
+    document.addEventListener("copy", (e) => {
+      if (examState.active) {
+        e.preventDefault();
+        recordViolation("Mencoba menyalin teks soal");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!examState.active) return;
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        e.key === "PrintScreen" ||
+        ((e.ctrlKey || e.metaKey) && ["c", "v", "u", "s", "p"].includes(key)) ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key))
+      ) {
+        e.preventDefault();
+        recordViolation(`Menekan kombinasi tombol terlarang (${e.key})`);
+      }
+    });
+
+    document.getElementById("btn-resume-fullscreen").addEventListener("click", () => {
+      document.getElementById("modal-warning").classList.add("hidden");
+      enterFullscreen();
+    });
+
+    /* =========================================================
+       PENILAIAN OTOMATIS SOAL 1 & SOAL 2
+       ========================================================= */
+    function evaluateExam() {
+      // --- EVALUASI SOAL 1 (Maks 50 Poin: Tabel 20, Grafik 20, Kesimpulan 10) ---
+      const s1ExpectedY = [
+        { id: "s1-y2", cid: "s1-c2", x: 2, y: 80 },
+        { id: "s1-y3", cid: "s1-c3", x: 3, y: 85 },
+        { id: "s1-y4", cid: "s1-c4", x: 4, y: 90 },
+        { id: "s1-y5", cid: "s1-c5", x: 5, y: 95 }
+      ];
+
+      let s1TableCorrect = 0;
+      const s1TableAnswers = s1ExpectedY.map((item) => {
+        const yVal = parseNum(document.getElementById(item.id).value);
+        const yOk = !Number.isNaN(yVal) && Math.abs(yVal - item.y) < 0.01;
+        if (yOk) s1TableCorrect += 1;
+
+        const cRaw = document.getElementById(item.cid).value.trim();
+        const cPair = parseCoordPair(cRaw);
+        const cOk = Boolean(cPair && Math.abs(cPair.x - item.x) < 0.01 && Math.abs(cPair.y - item.y) < 0.01);
+        if (cOk) s1TableCorrect += 1;
+
+        return { x: item.x, yInput: document.getElementById(item.id).value.trim(), yOk, cInput: cRaw, cOk };
+      });
+      const s1TableScore = Math.round((s1TableCorrect / 8) * 20);
+
+      // Grafik Soal 1: cek 5 titik (1,75)..(5,95)
+      const s1ExpectedPts = [
+        { x: 1, y: 75 }, { x: 2, y: 80 }, { x: 3, y: 85 }, { x: 4, y: 90 }, { x: 5, y: 95 }
+      ];
+      let s1GraphCorrect = 0;
+      s1ExpectedPts.forEach((exp) => {
+        const found = graph1.points.some((p) => Math.abs(p.x - exp.x) < 0.1 && Math.abs(p.y - exp.y) <= 1);
+        if (found) s1GraphCorrect += 1;
+      });
+      const s1GraphScore = s1GraphCorrect * 4;
+
+      const s1TypeEl = document.querySelector('input[name="s1-type"]:checked');
+      const s1Type = s1TypeEl ? s1TypeEl.value : "";
+      const s1TypeOk = s1Type === "Linear";
+      const s1TypeScore = s1TypeOk ? 10 : 0;
+      const s1Reason = document.getElementById("s1-reason").value.trim();
+      const s1Total = s1TableScore + s1GraphScore + s1TypeScore;
+
+      // --- EVALUASI SOAL 2 (Maks 50 Poin: Tabel 20, Grafik 20, Kesimpulan 10) ---
+      const s2ExpectedL = [
+        { id: "s2-l2", cid: "s2-c2", r: 2, l: 12.56 },
+        { id: "s2-l3", cid: "s2-c3", r: 3, l: 28.26 },
+        { id: "s2-l4", cid: "s2-c4", r: 4, l: 50.24 }
+      ];
+
+      let s2TableCorrect = 0;
+      const s2TableAnswers = s2ExpectedL.map((item) => {
+        const lVal = parseNum(document.getElementById(item.id).value);
+        const lOk = !Number.isNaN(lVal) && Math.abs(lVal - item.l) <= 0.05;
+        if (lOk) s2TableCorrect += 1;
+
+        const cRaw = document.getElementById(item.cid).value.trim();
+        const cPair = parseCoordPair(cRaw);
+        const cOk = Boolean(cPair && Math.abs(cPair.x - item.r) < 0.01 && Math.abs(cPair.y - item.l) <= 0.05);
+        if (cOk) s2TableCorrect += 1;
+
+        return { r: item.r, lInput: document.getElementById(item.id).value.trim(), lOk, cInput: cRaw, cOk };
+      });
+      const s2TableScore = Math.round((s2TableCorrect / 6) * 20);
+
+      // Grafik Soal 2: cek 4 titik (1, 3.14), (2, 12.56), (3, 28.26), (4, 50.24) dengan toleransi ±2.5 pada sumbu Y
+      const s2ExpectedPts = [
+        { x: 1, y: 3.14 }, { x: 2, y: 12.56 }, { x: 3, y: 28.26 }, { x: 4, y: 50.24 }
+      ];
+      let s2GraphCorrect = 0;
+      s2ExpectedPts.forEach((exp) => {
+        const found = graph2.points.some((p) => Math.abs(p.x - exp.x) < 0.1 && Math.abs(p.y - exp.y) <= 2.5);
+        if (found) s2GraphCorrect += 1;
+      });
+      const s2GraphScore = s2GraphCorrect * 5;
+
+      const s2TypeEl = document.querySelector('input[name="s2-type"]:checked');
+      const s2Type = s2TypeEl ? s2TypeEl.value : "";
+      const s2TypeOk = s2Type === "Non-Linear";
+      const s2TypeScore = s2TypeOk ? 10 : 0;
+      const s2Reason = document.getElementById("s2-reason").value.trim();
+      const s2Total = s2TableScore + s2GraphScore + s2TypeScore;
+
+      const reflection = {
+        r1: document.getElementById("ref-1").value.trim(),
+        r2: document.getElementById("ref-2").value.trim()
+      };
+
+      return {
+        score: s1Total + s2Total,
+        s1: {
+          total: s1Total,
+          tableScore: s1TableScore,
+          tableCorrect: s1TableCorrect,
+          tableAnswers: s1TableAnswers,
+          graphScore: s1GraphScore,
+          graphCorrect: s1GraphCorrect,
+          points: graph1.points,
+          type: s1Type,
+          typeOk: s1TypeOk,
+          reason: s1Reason
+        },
+        s2: {
+          total: s2Total,
+          tableScore: s2TableScore,
+          tableCorrect: s2TableCorrect,
+          tableAnswers: s2TableAnswers,
+          graphScore: s2GraphScore,
+          graphCorrect: s2GraphCorrect,
+          points: graph2.points,
+          type: s2Type,
+          typeOk: s2TypeOk,
+          reason: s2Reason
+        },
+        reflection
+      };
+    }
+
+    function openConfirmSubmit() {
+      const statuses = getStepCompletion();
+      const unfinished = statuses.filter((s) => s !== "done").length;
+      const msgEl = document.getElementById("confirm-message");
+      if (unfinished > 0) {
+        msgEl.innerHTML = `Masih ada <strong>${unfinished} bagian</strong> yang belum terisi lengkap. Yakin ingin mengumpulkan asesmen sekarang?`;
+      } else {
+        msgEl.innerHTML = `Seluruh bagian (Soal 1, Soal 2, dan Jurnal Refleksi) telah terisi. Yakin ingin mengumpulkan asesmen sekarang?`;
+      }
+      document.getElementById("modal-confirm").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-finish-exam").addEventListener("click", openConfirmSubmit);
+    document.getElementById("btn-sidebar-submit").addEventListener("click", openConfirmSubmit);
+    document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+      document.getElementById("modal-confirm").classList.add("hidden");
+    });
+    document.getElementById("btn-confirm-submit").addEventListener("click", () => {
+      document.getElementById("modal-confirm").classList.add("hidden");
+      finishExam("Dikumpulkan oleh murid.");
+    });
+
+    async function finishExam(submitNote) {
+      if (!examState.active) return;
+      examState.active = false;
+      clearInterval(examState.timerId);
+      document.body.classList.remove("exam-locked");
+      document.getElementById("floating-photo-hover").classList.remove("hidden");
+      document.getElementById("timer-box").classList.remove("bg-rose-600");
+      exitFullscreenSafe();
+
+      const durationSec = Math.max(1, Math.round((Date.now() - examState.startTime) / 1000));
+      const evalData = evaluateExam();
+
+      const record = {
+        studentName: examState.studentName,
+        studentClass: examState.studentClass,
+        examDate: examState.examDate,
+        score: evalData.score,
+        s1Score: evalData.s1.total,
+        s2Score: evalData.s2.total,
+        s1: evalData.s1,
+        s2: evalData.s2,
+        reflection: evalData.reflection,
+        durationSec,
+        violations: examState.violations,
+        violationLogs: examState.violationLogs,
+        submitNote,
+        submittedAt: Date.now()
+      };
+
+      renderResultView(record);
+      showView("result");
+      await saveExamResultOnline(record);
+    }
+
+    function renderResultView(rec) {
+      document.getElementById("result-student-meta").textContent =
+        `${rec.studentName} • Kelas ${rec.studentClass} • ${rec.examDate || ""}`;
+      document.getElementById("result-score").textContent = rec.score;
+      document.getElementById("result-predicate").textContent =
+        rec.score >= 90 ? "Sangat Baik" : rec.score >= 75 ? "Baik" : rec.score >= 60 ? "Cukup" : "Perlu Bimbingan";
+      document.getElementById("result-s1-score").textContent = `${rec.s1Score}/50`;
+      document.getElementById("result-s2-score").textContent = `${rec.s2Score}/50`;
+      document.getElementById("result-duration").textContent = formatTime(rec.durationSec);
+      document.getElementById("result-violations").textContent = rec.violations;
+
+      const integrityBox = document.getElementById("result-integrity-box");
+      if (rec.violations === 0) {
+        integrityBox.className = "p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-sm";
+        integrityBox.innerHTML = `<strong>Status Kejujuran: Bersih (0 Pelanggaran).</strong> Terima kasih telah mengerjakan asesmen dengan jujur!`;
+      } else {
+        integrityBox.className = "p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-800 text-sm";
+        integrityBox.innerHTML = `<strong>Status Kejujuran: Terdeteksi ${rec.violations} Pelanggaran.</strong><br/><span class="text-xs">${escapeHtml(rec.submitNote)}</span>`;
+      }
+
+      document.getElementById("result-review-list").innerHTML = `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between font-bold text-slate-900">
+            <span>Soal 1: Analisis Data Pertumbuhan</span>
+            <span class="text-indigo-600">${rec.s1.total} / 50 Poin</span>
+          </div>
+          <ul class="space-y-1 text-slate-700">
+            <li>• Tabel (${rec.s1.tableCorrect}/8 isian tepat): <strong>${rec.s1.tableScore}/20</strong> — Kunci: (2, 80), (3, 85), (4, 90), (5, 95).</li>
+            <li>• Grafik Kartesius (${rec.s1.graphCorrect}/5 titik tepat): <strong>${rec.s1.graphScore}/20</strong> — Membentuk garis lurus naik.</li>
+            <li>• Kesimpulan: Jawabanmu <strong>${escapeHtml(rec.s1.type || "Kosong")}</strong> (Kunci: <strong class="text-emerald-700">Fungsi Linear</strong>) → <strong>${rec.s1.typeOk ? "10/10" : "0/10"}</strong>.</li>
+          </ul>
+          <p class="text-xs text-slate-500 pt-1 border-t border-slate-200">
+            <strong>Pembahasan:</strong> Pertambahan tinggi badan selalu konstan (+5 cm per tahun), sehingga grafiknya membentuk garis lurus (Fungsi Linear).
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between font-bold text-slate-900">
+            <span>Soal 2: Analisis Luas Taman Kota</span>
+            <span class="text-cyan-600">${rec.s2.total} / 50 Poin</span>
+          </div>
+          <ul class="space-y-1 text-slate-700">
+            <li>• Tabel (${rec.s2.tableCorrect}/6 isian tepat): <strong>${rec.s2.tableScore}/20</strong> — Kunci: (2; 12,56), (3; 28,26), (4; 50,24).</li>
+            <li>• Grafik Kartesius (${rec.s2.graphCorrect}/4 titik tepat): <strong>${rec.s2.graphScore}/20</strong> — Membentuk kurva melengkung naik.</li>
+            <li>• Kesimpulan: Jawabanmu <strong>${escapeHtml(rec.s2.type || "Kosong")}</strong> (Kunci: <strong class="text-emerald-700">Fungsi Non-Linear</strong>) → <strong>${rec.s2.typeOk ? "10/10" : "0/10"}</strong>.</li>
+          </ul>
+          <p class="text-xs text-slate-500 pt-1 border-t border-slate-200">
+            <strong>Pembahasan:</strong> Pertambahan luas tidak konstan (+9,42; +15,70; +21,98) karena mengandung pangkat kuadrat (r²), sehingga grafiknya melengkung (Fungsi Non-Linear).
+          </p>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       DASHBOARD GURU (FILTER, DETAIL, HAPUS, EKSPOR CSV)
+       ========================================================= */
+    function getFilteredResults() {
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const cls = document.getElementById("filter-class").value;
+      return allResults.filter((r) => {
+        const matchName = !q || (r.studentName || "").toLowerCase().includes(q);
+        const matchCls = cls === "ALL" || r.studentClass === cls;
+        return matchName && matchCls;
+      });
+    }
+
+    function renderTeacherTable() {
+      const filtered = getFilteredResults();
+
+      document.getElementById("stat-total").textContent = filtered.length;
+      const avg = filtered.length
+        ? Math.round(filtered.reduce((sum, r) => sum + (Number(r.score) || 0), 0) / filtered.length)
+        : 0;
+      const max = filtered.length ? Math.max(...filtered.map((r) => Number(r.score) || 0)) : 0;
+      const flagged = filtered.filter((r) => (r.violations || 0) > 0).length;
+
+      document.getElementById("stat-avg").textContent = avg;
+      document.getElementById("stat-max").textContent = max;
+      document.getElementById("stat-flagged").textContent = flagged;
+
+      const tbody = document.getElementById("teacher-table-body");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-5 py-10 text-center text-slate-400">Belum ada data hasil asesmen murid.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (r) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">${formatDateTime(r.submittedAt)}</td>
+          <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(r.studentName)}</td>
+          <td class="px-5 py-3.5 text-slate-600">${escapeHtml(r.studentClass)}</td>
+          <td class="px-5 py-3.5 text-center font-semibold text-indigo-700">${r.s1Score ?? 0}</td>
+          <td class="px-5 py-3.5 text-center font-semibold text-cyan-700">${r.s2Score ?? 0}</td>
+          <td class="px-5 py-3.5 text-center font-extrabold ${r.score >= 75 ? "text-emerald-600" : "text-rose-600"}">${r.score}</td>
+          <td class="px-5 py-3.5 text-center">
+            ${
+              (r.violations || 0) === 0
+                ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Bersih</span>`
+                : `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">${r.violations} Pelanggaran</span>`
+            }
+          </td>
+          <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-2">
+            <button data-action="detail" data-id="${r.id}" class="text-xs font-bold text-indigo-600 hover:underline">Detail</button>
+            <button data-action="delete" data-id="${r.id}" class="text-xs font-bold text-rose-500 hover:underline">Hapus</button>
+          </td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    document.getElementById("teacher-table-body").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const rec = allResults.find((r) => r.id === id);
+      if (!rec) return;
+
+      if (action === "detail") {
+        openDetailModal(rec);
+      } else if (action === "delete") {
+        if (isCloudReady && db && !String(id).startsWith("local_")) {
+          try {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "cbt_results", id));
+            showToast("Data berhasil dihapus dari server.");
+          } catch {
+            showToast("Gagal menghapus data online.");
+          }
+        } else {
+          deleteLocalResult(id);
+          allResults = loadLocalResults();
+          renderTeacherTable();
+          showToast("Data berhasil dihapus.");
+        }
+      }
+    });
+
+    function openDetailModal(rec) {
+      document.getElementById("detail-title").textContent = `${rec.studentName} (${rec.studentClass})`;
+      document.getElementById("detail-subtitle").textContent =
+        `Total Skor: ${rec.score} • Durasi: ${formatTime(rec.durationSec || 0)} • ${formatDateTime(rec.submittedAt)}`;
+
+      const s1 = rec.s1 || {};
+      const s2 = rec.s2 || {};
+      const ref = rec.reflection || {};
+
+      const logsHtml =
+        rec.violationLogs && rec.violationLogs.length
+          ? `<ul class="list-disc list-inside text-xs text-rose-700 space-y-1">${rec.violationLogs.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`
+          : `<p class="text-xs text-emerald-700">Tidak ada pelanggaran tercatat.</p>`;
+
+      const s1PtsStr = (s1.points || []).map((p) => `(${p.x}, ${p.y})`).join(", ") || "-";
+      const s2PtsStr = (s2.points || []).map((p) => `(${p.x}; ${p.y})`).join(", ") || "-";
+
+      document.getElementById("detail-body").innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h4 class="font-bold text-slate-800 mb-1.5 text-xs uppercase tracking-wider">Log Anti-Cheat</h4>
+          ${logsHtml}
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 space-y-1.5 text-xs">
+          <h4 class="font-bold text-indigo-900 uppercase tracking-wider">Soal 1: Pertumbuhan (${s1.total ?? 0}/50)</h4>
+          <p><strong>Tabel:</strong> ${s1.tableScore ?? 0}/20 | <strong>Grafik:</strong> ${s1.graphScore ?? 0}/20 (Titik: ${escapeHtml(s1PtsStr)})</p>
+          <p><strong>Kesimpulan:</strong> ${escapeHtml(s1.type || "-")}</p>
+          <p><strong>Alasan Murid:</strong> ${escapeHtml(s1.reason || "-")}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cyan-50/50 border border-cyan-100 space-y-1.5 text-xs">
+          <h4 class="font-bold text-cyan-900 uppercase tracking-wider">Soal 2: Luas Taman (${s2.total ?? 0}/50)</h4>
+          <p><strong>Tabel:</strong> ${s2.tableScore ?? 0}/20 | <strong>Grafik:</strong> ${s2.graphScore ?? 0}/20 (Titik: ${escapeHtml(s2PtsStr)})</p>
+          <p><strong>Kesimpulan:</strong> ${escapeHtml(s2.type || "-")}</p>
+          <p><strong>Alasan Murid:</strong> ${escapeHtml(s2.reason || "-")}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2 text-xs">
+          <h4 class="font-bold text-amber-900 uppercase tracking-wider">Jurnal Refleksi Murid</h4>
+          <p><strong>1. Perbedaan Linear vs Non-Linear:</strong><br/>${escapeHtml(ref.r1 || "-")}</p>
+          <p><strong>2. Manfaat dalam Kehidupan / Cita-cita:</strong><br/>${escapeHtml(ref.r2 || "-")}</p>
+        </div>
+      `;
+      document.getElementById("modal-detail").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-close-detail").addEventListener("click", () => {
+      document.getElementById("modal-detail").classList.add("hidden");
+    });
+
+    document.getElementById("filter-search").addEventListener("input", renderTeacherTable);
+    document.getElementById("filter-class").addEventListener("change", renderTeacherTable);
+
+    // Ekspor CSV (Excel)
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const rows = getFilteredResults();
+      if (!rows.length) {
+        showToast("Tidak ada data untuk diunduh.");
+        return;
+      }
+      const header = [
+        "Waktu", "Nama Murid", "Kelas", "Skor Soal 1", "Skor Soal 2", "Total Skor",
+        "Durasi (dtk)", "Pelanggaran", "Alasan Soal 1", "Alasan Soal 2", "Refleksi 1", "Refleksi 2"
+      ];
+      const csvLines = [header.join(",")];
+      const q = (val) => `"${String(val || "").replace(/"/g, '""').replace(/\n/g, " ")}"`;
+      rows.forEach((r) => {
+        const line = [
+          q(formatDateTime(r.submittedAt)),
+          q(r.studentName),
+          q(r.studentClass),
+          r.s1Score ?? 0,
+          r.s2Score ?? 0,
+          r.score ?? 0,
+          r.durationSec ?? 0,
+          r.violations ?? 0,
+          q(r.s1?.reason),
+          q(r.s2?.reason),
+          q(r.reflection?.r1),
+          q(r.reflection?.r2)
+        ];
+        csvLines.push(line.join(","));
+      });
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_CBT_Fungsi_Linear_NonLinear_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File CSV berhasil diunduh!");
+    });
+
+    /* =========================================================
+       EVENT FORM LOGIN & AKSES DASHBOARD GURU
+       ========================================================= */
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("student-name").value.trim();
+      const cls = document.getElementById("student-class").value;
+      const dt = document.getElementById("exam-date").value;
+      if (!name || !cls) {
+        showToast("Harap lengkapi nama dan kelas terlebih dahulu.");
+        return;
+      }
+      startExam(name, cls, dt);
+    });
+
+    function openTeacherPinModal() {
+      if (examState.active) return;
+      document.getElementById("teacher-pin-input").value = "";
+      document.getElementById("teacher-pin-error").classList.add("hidden");
+      document.getElementById("modal-teacher-pin").classList.remove("hidden");
+      setTimeout(() => document.getElementById("teacher-pin-input").focus(), 100);
+    }
+
+    btnOpenTeacher.addEventListener("click", openTeacherPinModal);
+    document.getElementById("btn-result-teacher").addEventListener("click", openTeacherPinModal);
+
+    document.getElementById("btn-cancel-pin").addEventListener("click", () => {
+      document.getElementById("modal-teacher-pin").classList.add("hidden");
+    });
+
+    document.getElementById("teacher-pin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pin = document.getElementById("teacher-pin-input").value.trim();
+      if (pin === TEACHER_PIN) {
+        document.getElementById("modal-teacher-pin").classList.add("hidden");
+        renderTeacherTable();
+        showView("teacher");
+      } else {
+        document.getElementById("teacher-pin-error").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-exit-teacher").addEventListener("click", () => showView("login"));
+    document.getElementById("btn-back-home").addEventListener("click", () => {
+      loginForm.reset();
+      document.getElementById("exam-date").value = new Date().toISOString().slice(0, 10);
+      showView("login");
+    });
+
+    /* =========================================================
+       KONTROL GAMBAR MENGAMBANG (FLOATING PHOTO)
+       ========================================================= */
+    const DEFAULT_IMGUR_PHOTO = "https://i.imgur.com/pLPTWkW.jpg";
+    const LOCAL_PHOTO_KEY = "cbt_math_floating_photo";
+    const floatingPhotoCard = document.getElementById("floating-photo-card");
+    const floatingPhotoTrigger = document.getElementById("floating-photo-trigger");
+    const floatingPhotoInput = document.getElementById("floating-photo-input");
+    const floatingPhotoImg = document.getElementById("floating-photo-img");
+    const btnMinimizePhoto = document.getElementById("btn-minimize-photo");
+    const btnRestorePhoto = document.getElementById("btn-restore-photo");
+    const btnChangePhotoTeacher = document.getElementById("btn-change-photo-teacher");
+
+    function applyFloatingPhoto(src) {
+      if (src) floatingPhotoImg.src = src;
+    }
+
+    function loadFloatingPhoto() {
+      try {
+        const saved = localStorage.getItem(LOCAL_PHOTO_KEY);
+        applyFloatingPhoto(saved || DEFAULT_IMGUR_PHOTO);
+      } catch {
+        applyFloatingPhoto(DEFAULT_IMGUR_PHOTO);
+      }
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 360) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.85));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    btnMinimizePhoto.addEventListener("click", (e) => {
+      e.stopPropagation();
+      floatingPhotoCard.classList.add("hidden");
+      btnRestorePhoto.classList.remove("hidden");
+      btnRestorePhoto.classList.add("flex");
+    });
+
+    btnRestorePhoto.addEventListener("click", () => {
+      btnRestorePhoto.classList.add("hidden");
+      btnRestorePhoto.classList.remove("flex");
+      floatingPhotoCard.classList.remove("hidden");
+    });
+
+    floatingPhotoTrigger.addEventListener("click", () => {
+      if (examState.active) return;
+      floatingPhotoInput.click();
+    });
+
+    btnChangePhotoTeacher.addEventListener("click", () => {
+      floatingPhotoInput.click();
+    });
+
+    floatingPhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        showToast("Memproses & menyimpan foto...");
+        const compressedDataUrl = await compressImageToDataUrl(file);
+        applyFloatingPhoto(compressedDataUrl);
+        try {
+          localStorage.setItem(LOCAL_PHOTO_KEY, compressedDataUrl);
+        } catch {
+          // Abaikan
+        }
+        showToast("Foto berhasil diperbarui!");
+      } catch {
+        showToast("Gagal memproses foto. Silakan coba lagi.");
+      } finally {
+        floatingPhotoInput.value = "";
+      }
+    });
+
+    // Inisialisasi aplikasi
+    loadFloatingPhoto();
+    initFirebase();
+  </script>
+</body>
+</html>
